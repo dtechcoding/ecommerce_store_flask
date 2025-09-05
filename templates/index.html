@@ -1,0 +1,30 @@
+
+{% extends 'layout.html' %}
+{% block content %}
+<div class="card">
+<h2>Products</h2>
+<div class="grid">
+{% for p in products %}
+<div class="card">
+<h3>{{ p['name'] }}</h3>
+<p class="badge">₹{{ p['price'] }}</p>
+<form method="post" action="{{ url_for('add_to_cart', pid=p['id']) }}">
+<button>Add to cart</button>
+</form>
+</div>
+{% endfor %}
+</div>
+</div>
+<div class="card">
+<h2>Cart</h2>
+<table>
+<tr><th>Product</th><th>Qty</th><th>Price</th></tr>
+{% for c in cart %}
+<tr><td>{{ c['name'] }}</td><td>{{ c['qty'] }}</td><td>₹{{ c['price']*c['qty'] }}</td></tr>
+{% endfor %}
+</table>
+<form method="post" action="{{ url_for('place_order') }}">
+<button>Place Order</button>
+</form>
+</div>
+{% endblock %}
